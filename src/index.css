@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0C0A09;
+  --color-espresso: #110E0C;
+  --color-umber: #181411;
+  --color-roast: #211B16;
+  --color-walnut: #2E251E;
+  --color-cocoa: #3D3127;
+  --color-bronze: #C88A4B;
+  --color-bronze-hover: #D99B58;
+  --color-bronze-muted: #9E6E3C;
+  --color-ivory: #F5EFE8;
+  --color-stone-warm: #A69B90;
+  --color-stone-dim: #786D63;
+  --color-status-ok: #34A873;
+  --color-status-warn: #D9922B;
+  --color-status-danger: #D45555;
+}
+
+@layer base {
+  html {
+    background-color: #0C0A09;
+    color: #F5EFE8;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  /* Optical compensation for light-on-dark surfaces */
+  body {
+    letter-spacing: 0.008em;
+  }
+
+  /* Tabular numerals across financial displays and tables */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom subtle dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0C0A09;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2E251E;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #46382D;
+  }
+}
+
+/* Crisp light-surface GST invoice / report print styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Safe area padding for Android gesture navigation / notches */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.pt-safe {
+  padding-top: max(0px, env(safe-area-inset-top));
+}
